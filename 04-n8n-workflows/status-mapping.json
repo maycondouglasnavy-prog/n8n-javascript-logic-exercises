@@ -1,0 +1,89 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "75cff3fc-0f02-463f-8706-29cd157b0162",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fe568516-ca40-4fa7-850c-bba62a963696",
+              "name": "status",
+              "value": "START",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "38b92d64-f59c-4e26-b7ad-740002d13178",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const status = $json.status;\n\nconst proximaAcaoPorStatus = {\n  START: \"VALIDATE\",\n  PROCESS: \"SAVE\",\n  ERROR: \"RETRY\",\n  END: \"FINISH\"\n};\n\nreturn [\n  {\n    json: {\n      status: status,\n      action: proximaAcaoPorStatus[status] || \"INVALID\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "009114bd-4f6c-4c01-ab45-10263723f433",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "12de5300-2a80-41e9-a326-a69b3a52a283",
+  "meta": {
+    "instanceId": "03e8a7b97d68a5cdd3f46a57fe85caea5669711f7668cadf577d521857619b7c"
+  },
+  "nodeGroups": [],
+  "id": "WTJza7xCrhFIMqsw",
+  "tags": []
+}
