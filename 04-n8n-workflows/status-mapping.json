@@ -1,5 +1,5 @@
 {
-  "name": "My workflow 2",
+  "name": "Status Action Mapping - n8n",
   "nodes": [
     {
       "parameters": {},
@@ -10,7 +10,7 @@
         0
       ],
       "id": "75cff3fc-0f02-463f-8706-29cd157b0162",
-      "name": "When clicking ‘Execute workflow’"
+      "name": "Manual Trigger"
     },
     {
       "parameters": {
@@ -33,7 +33,7 @@
         0
       ],
       "id": "38b92d64-f59c-4e26-b7ad-740002d13178",
-      "name": "Edit Fields"
+      "name": "Set Status"
     },
     {
       "parameters": {
@@ -46,27 +46,27 @@
         0
       ],
       "id": "009114bd-4f6c-4c01-ab45-10263723f433",
-      "name": "Code in JavaScript"
+      "name": "Code"
     }
   ],
   "pinData": {},
   "connections": {
-    "When clicking ‘Execute workflow’": {
+    "Manual Trigger": {
       "main": [
         [
           {
-            "node": "Edit Fields",
+            "node": "Set Status",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Edit Fields": {
+    "Set Status": {
       "main": [
         [
           {
-            "node": "Code in JavaScript",
+            "node": "Code",
             "type": "main",
             "index": 0
           }
@@ -79,7 +79,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "12de5300-2a80-41e9-a326-a69b3a52a283",
+  "versionId": "a9e48b5c-75fd-43ce-b479-c12426a61370",
   "meta": {
     "instanceId": "03e8a7b97d68a5cdd3f46a57fe85caea5669711f7668cadf577d521857619b7c"
   },
